@@ -1,9 +1,9 @@
 <div class="face-snap-card" >
-<h2>{{title}}</h2>
-<img [src]="imageUrl" [alt]="title"> 
-<p>{{description}}</p>
-<p>FaceSnap créée le {{createdAt}}</p>
+<h2>{{mFaceSnap.title}}</h2>
+<img [src]="mFaceSnap.imageUrl" [alt]="mFaceSnap.title"> 
+<p>{{mFaceSnap.description}}</p>
+<p>FaceSnap créée le {{mFaceSnap.createdAt}}</p>
 <p>
     <button (click)="onSnap()" > {{buttonText}}</button>
-    👍🏻{{snaps}}</p>
+    👍🏻{{mFaceSnap.snaps}}</p>
 </div>

@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
 import { FaceSnap } from './face-snap/face-snap';
+import { MFaceSnap } from './models/m-face-snaps';
 
 @Component({
   selector: 'app-root',
@@ -7,6 +8,34 @@ import { FaceSnap } from './face-snap/face-snap';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  
+export class App implements OnInit {
+  mySnap!: MFaceSnap;
+  myOtherSnap!: MFaceSnap;
+  myLastSnap!: MFaceSnap;
+
+
+ngOnInit(): void {
+  this.mySnap = new MFaceSnap(
+    'test', 
+    'Super desc', 
+    'img/images.jpeg', 
+    new Date(), 
+    10
+  );
+  this.myOtherSnap = new MFaceSnap(
+    '°-°', 
+    'Mouai', 
+    'https://assets.tiltify.com/uploads/media_type/image/203025/blob-09636982-a21a-494b-bbe4-3692c2720ae3.jpeg', 
+    new Date(), 
+    103333333
+  );
+  this.myLastSnap = new MFaceSnap(
+    'titre', 
+    'Sur ? ', 
+    'https://static.boredpanda.com/blog/wp-content/uploads/2025/10/funny-cat-memes-go-hard-cover_675.jpg', 
+    new Date(), 
+    10
+  );
+}
+
 }

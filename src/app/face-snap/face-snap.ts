@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { MFaceSnap } from '../models/m-face-snaps';
 
 @Component({
   selector: 'app-face-snap',
@@ -7,45 +8,38 @@ import { Component, OnInit } from '@angular/core';
   styleUrl: './face-snap.scss',
 })
 export class FaceSnap implements OnInit {
-  title!: string;
-  description!: string;
-  createdAt!: Date;
-  snaps!: number;
-  imageUrl!: string;
+
+  @Input() mFaceSnap!: MFaceSnap;
+  
+   
   buttonText!: string;
   userHasSnapped!: boolean;
 
   ngOnInit(): void {
-    this.title = 'Test'
-    this.description = 'Super description'
-    this.createdAt = new Date();
-    this.snaps = 0;
-    this.imageUrl = 'img/images.jpeg';
+  
     this.buttonText = "snap !";
     this.userHasSnapped = false
 
   }
 
   onSnap(): void {
-    
     if(this.userHasSnapped){
        this.unSnap()
     }
     else{
        this.snap() 
-      
     } 
-
   }
 
   snap() {
       this.buttonText = "Unsnap !"
-      this.snaps++;
+      this.mFaceSnap.addSnap();
       this.userHasSnapped = true;
   }
+
   unSnap() {
       this.buttonText = "Snap !"
-      this.snaps--;
+      this.mFaceSnap.removeSnap();
       this.userHasSnapped = false;
   }
 
