@@ -1,4 +1,4 @@
-<app-face-snap [mFaceSnap]="mySnap"></app-face-snap>
-<app-face-snap [mFaceSnap]="myOtherSnap"></app-face-snap>
-<app-face-snap [mFaceSnap]="myLastSnap"></app-face-snap>
- 
+@for (faceSnap of faceSnaps; track faceSnap.title) {
+<app-face-snap [mFaceSnap]="faceSnap"/>
+
+}

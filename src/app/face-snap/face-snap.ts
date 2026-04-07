@@ -1,9 +1,16 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { MFaceSnap } from '../models/m-face-snaps';
+import { DatePipe, DecimalPipe, LowerCasePipe, NgClass, NgStyle, TitleCasePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-face-snap',
-  imports: [],
+  imports: [
+    NgStyle,
+    NgClass,
+    UpperCasePipe,
+    DatePipe,
+    DecimalPipe
+],
   templateUrl: './face-snap.html',
   styleUrl: './face-snap.scss',
 })

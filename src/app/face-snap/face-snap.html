@@ -1,9 +1,15 @@
-<div class="face-snap-card" >
-<h2>{{mFaceSnap.title}}</h2>
+<div class="face-snap-card" [ngClass]="{snapped: userHasSnapped}" >
+    <h2>{{mFaceSnap.title | uppercase }}</h2>
+@if (mFaceSnap.location){
+    <p>Localisation : {{mFaceSnap.location}}</p>
+} @else {
+    <p>Localisation non spécifié</p>
+}
+
 <img [src]="mFaceSnap.imageUrl" [alt]="mFaceSnap.title"> 
 <p>{{mFaceSnap.description}}</p>
-<p>FaceSnap créée le {{mFaceSnap.createdAt}}</p>
+<p>FaceSnap créée le {{mFaceSnap.createdAt | date: 'dd MMMM yyyy HH:mm'}}</p>
 <p>
     <button (click)="onSnap()" > {{buttonText}}</button>
-    👍🏻{{mFaceSnap.snaps}}</p>
+   <span [ngStyle]="{color: 'rgb(0, ' + mFaceSnap.snaps + ' , 0)'}" > 👍🏻 {{mFaceSnap.snaps | number}}</span></p>
 </div>

@@ -1,5 +1,6 @@
 export class MFaceSnap {
  
+    location?: string;
 
     constructor(public title: string, 
                 public description: string,
@@ -11,10 +12,12 @@ export class MFaceSnap {
             this.snaps++;
         }
 
-         removeSnap(): void{
+        removeSnap(): void{
             this.snaps--;
         }
 
-
+        setlocation(location: string): void{
+            this.location = location;
+        }
 
 }
